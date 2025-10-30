@@ -1,0 +1,25 @@
+// RUN //
+public class DefaultRunningState : PlayerStateClass
+{
+    private NewPlayerMovement playerMovement;
+
+    public DefaultRunningState(PlayerStateManager stateManager, Animator animator, NewPlayerMovement playerMovement)
+        : base(stateManager, animator)
+    {
+        this.playerMovement = playerMovement;
+    }
+    // ENTER //
+    public override void Enter()
+    {
+        Debug.Log("RUNNING");
+        //animator.Play("Player_Running");
+    }
+
+    // HANDLE GROUNDED MOVE //
+    public override void HandleMove(Vector3 direction)
+    {
+        float speed = playerMovement.moveSpeed;
+        Vector3 movement = playerMovement.transform.right * direction.x + playerMovement.transform.forward * direction.z;
+        playerMovement.controller.Move(movement * speed * Time.fixedDeltaTime);
+    }
+}
